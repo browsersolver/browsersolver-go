@@ -4,7 +4,7 @@ The official Go SDK for the [BrowserSolver](https://www.browsersolver.com) web u
 
 Unlock, render, crawl and screenshot any website — anti-bot bypass and technology detection through one API.
 
-The SDK exposes **9 typed methods**, one per documented endpoint, plus a generic `Request()`. It has no dependencies outside the standard library.
+The SDK exposes **10 typed methods**, one per documented endpoint, plus a generic `Request()`. It has no dependencies outside the standard library.
 
 ## Requirements
 
@@ -171,11 +171,12 @@ Every method also honours the deadline and cancellation of the `context.Context`
 
 ## Endpoints
 
-9 methods, generated from the [OpenAPI document](https://app.browsersolver.com/openapi).
+10 methods, generated from the [OpenAPI document](https://app.browsersolver.com/openapi).
 
 | Method | HTTP | Description |
 | --- | --- | --- |
-| `Jobs` | GET `/v1/jobs/{id}` | Poll the status, progress (0–100) and result of a job started with is_async=true. Polling is free. Poll until status is terminal: Completed… |
+| `Feedback` | POST `/v1/feedback` | Tell the BrowserSolver team about a problem or a need you met with this API: an error, wrong or missing data, docs that do not match the AP… |
+| `Jobs` | GET `/v1/jobs/{id}` | Poll the status, progress (0–100) and result of a job started with is_async=true. |
 | `Stats` | GET `/v1/stats` | Infrastructure health for an engine or endpoint over the last hour. Not scoped to your account or tenant. Enabled per account: HTTP 403 mea… |
 | `Usage` | GET `/v1/usage` | Retrieve real-time usage statistics and credit balance for your BrowserSolver account. |
 | `WebsiteAntibot` | GET `/v1/website/antibot` | Single-pass scan that names the bot-protection vendor in front of a URL so you can choose the right BrowserSolver fetch tier next. |

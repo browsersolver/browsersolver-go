@@ -182,6 +182,7 @@ func TestEveryEndpoint(t *testing.T) {
 		name string
 		call func() (*Response, error)
 	}{
+		{"feedback", func() (*Response, error) { return client.Feedback(ctx, &FeedbackParams{Message: "test"}) }},
 		{"jobs", func() (*Response, error) { return client.Jobs(ctx, &JobsParams{ID: "test"}) }},
 		{"stats", func() (*Response, error) { return client.Stats(ctx, &StatsParams{}) }},
 		{"usage", func() (*Response, error) { return client.Usage(ctx) }},

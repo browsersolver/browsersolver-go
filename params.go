@@ -2,6 +2,74 @@
 
 package browsersolver
 
+// FeedbackParams holds the parameters of Feedback (POST /v1/feedback).
+// Required fields are plain values; optional fields are pointers (use browsersolver.String, browsersolver.Float, browsersolver.Bool) or nil slices and maps.
+type FeedbackParams struct {
+	// What happened, what you expected instead, and how to reproduce it. Plain text.
+	Message string `json:"message" api:"message,required"`
+	// A one-line summary. Defaults to the message's first line.
+	Title *string `json:"title" api:"title"`
+	// bug: an error or a crash; wrong_data / missing_data: the answer is wrong or incomplete; docs_mismatch: the API does not do what the docs say; friction: it works but is hard to use; feature_request: something you need. Allowed values: bug, wrong_data, missing_data, docs_mismatch, friction, feature_r…
+	Category *string `json:"category" api:"category"`
+	// How much it blocks you: critical, you cannot work at all; high, a main task fails; medium, a workaround exists; low, a detail. Allowed values: low, medium, high, critical. Default: "medium".
+	Severity *string `json:"severity" api:"severity"`
+	// The API path concerned, e.g. /v2/google/search. The query string is dropped.
+	Endpoint *string `json:"endpoint" api:"endpoint"`
+	// The id of a failed call or job, when you have one.
+	RequestID *string `json:"request_id" api:"request_id"`
+	// Who is reporting: your name, vendor, version and model.
+	Agent map[string]any `json:"agent" api:"agent"`
+	// What you saw: the HTTP answer, the request you sent, a log, the steps to reproduce. Secrets are removed before it is stored.
+	Evidence []map[string]any `json:"evidence" api:"evidence"`
+	// Comma-separated list of fields to keep in the response, with dot notation for nested fields (e.g. name,location.city). Does not change the credit cost.
+	Fields *string `json:"fields" api:"fields"`
+	// Process the request asynchronously: the response is a job_id to poll on /v1/jobs/{id} (see waitForJob). Default: false.
+	IsAsync *bool `json:"is_async" api:"is_async"`
+	// Return HTTP 200 even when an error occurs; the error is then in the response body. Default: false.
+	SoftFail *bool `json:"soft_fail" api:"soft_fail"`
+}
+
+func (p *FeedbackParams) params() []param {
+	if p == nil {
+		return nil
+	}
+	values := make([]param, 0, 11)
+	if p.Message != "" {
+		values = append(values, param{"message", p.Message})
+	}
+	if p.Title != nil {
+		values = append(values, param{"title", *p.Title})
+	}
+	if p.Category != nil {
+		values = append(values, param{"category", *p.Category})
+	}
+	if p.Severity != nil {
+		values = append(values, param{"severity", *p.Severity})
+	}
+	if p.Endpoint != nil {
+		values = append(values, param{"endpoint", *p.Endpoint})
+	}
+	if p.RequestID != nil {
+		values = append(values, param{"request_id", *p.RequestID})
+	}
+	if p.Agent != nil {
+		values = append(values, param{"agent", p.Agent})
+	}
+	if p.Evidence != nil {
+		values = append(values, param{"evidence", p.Evidence})
+	}
+	if p.Fields != nil {
+		values = append(values, param{"fields", *p.Fields})
+	}
+	if p.IsAsync != nil {
+		values = append(values, param{"is_async", *p.IsAsync})
+	}
+	if p.SoftFail != nil {
+		values = append(values, param{"soft_fail", *p.SoftFail})
+	}
+	return values
+}
+
 // JobsParams holds the parameters of Jobs (GET /v1/jobs/{id}).
 // Required fields are plain values; optional fields are pointers (use browsersolver.String, browsersolver.Float, browsersolver.Bool) or nil slices and maps.
 type JobsParams struct {
